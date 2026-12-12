@@ -58,7 +58,7 @@ story: "On Durga Puja's final day, our story found its start, from friendship gr
 
   /* Music: path to your own licensed mp3, e.g. 'assets/audio/song.mp3'.
      Leave '' (or if the file is missing) to use the soft built-in chord instead. */
-  musicSrc: 'assets/audio/song.mp3',
+  musicSrc: 'assets/audio/song2.mp3',
   musicVolume: 0.18,   /* 0 to 1. Keep it low for background music. */
 
   /* RSVP: leave url '' to keep replies only in the guest's own browser (demo mode).
