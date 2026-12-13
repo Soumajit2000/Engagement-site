@@ -22,15 +22,10 @@
 
   /* Google Maps link: your pasted share link if set, otherwise built from mapsQuery */
   function mapsLink(){var q=INVITE.mapsQuery||[INVITE.venue,INVITE.address,INVITE.city].filter(Boolean).join(', ');return INVITE.mapsUrl||(q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q):'')}
-  /* your own gallery photos, notes, and flip-over polaroids */
+  /* your own gallery photos */
   (INVITE.photos||[]).forEach(function(p,i){
     var card=document.querySelectorAll('.pol')[i];if(!card||!p)return;
     if(p.src){var ph=card.querySelector('.ph'),img=new Image();img.src=p.src;img.alt=p.alt||'';img.loading='lazy';ph.textContent='';ph.removeAttribute('data-i');ph.style.background='none';ph.appendChild(img)}
-  });
-  document.querySelectorAll('.pol').forEach(function(c){
-    c.tabIndex=0;c.setAttribute('role','button');
-    function f(){c.classList.toggle('flipped');haptic('light')}
-    c.addEventListener('click',f);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}});
   });
 
   /* personal guest links: ?guest=Anita-Roy&seats=2 */
@@ -241,10 +236,10 @@
   function ini(n){return Array.from(String(n||''))[0]||''}   /* seal initial: the first letter only, without vowel marks (দে becomes দ) */
   function applyPhotos(){
     document.querySelectorAll('.pol').forEach(function(card,i){
-      var p=(INVITE.photos||[])[i]||{},en=I.dict.en,bnD=I.dict.bn,c=p.caption,n=p.note;
-      if(L==='bn'){c=p.bnCaption||((!c||c===en.caps[i])?bnD.caps[i]:c);n=p.bnNote||((!n||n===en.noteDefault)?bnD.noteDefault:n)}
-      else{c=c||en.caps[i];n=n||en.noteDefault}
-      card.querySelector('.front p').textContent=c;card.querySelector('.note').textContent=n;
+      var p=(INVITE.photos||[])[i]||{},en=I.dict.en,bnD=I.dict.bn,c=p.caption;
+      if(L==='bn')c=p.bnCaption||((!c||c===en.caps[i])?bnD.caps[i]:c);
+      else c=c||en.caps[i];
+      card.querySelector('.front p').textContent=c;
     });
   }
   function applyLang(l,save){
@@ -254,12 +249,11 @@
     document.querySelectorAll('[data-i-ph]').forEach(function(el){el.placeholder=T(el.dataset.iPh)});
     document.querySelectorAll('[data-i-aria]').forEach(function(el){el.setAttribute('aria-label',T(el.dataset.iAria))});
     document.querySelectorAll('.ini').forEach(function(el){el.textContent=ini(val('bride'))+'&'+ini(val('groom'))});
-    document.querySelectorAll('.pol').forEach(function(c){c.setAttribute('aria-label',T('flipAria'))});
     applyPhotos();
     ih.textContent=gname?T('hintGuest',{name:gname}):T('hint');
     if(gname)document.getElementById('greet').textContent=T('dear',{name:gname});
     if(gseats)document.getElementById('seatsNote').textContent=T(gseats>1?'seatsMany':'seatsOne',{n:dg(gseats)});
-    rb.textContent=T('replyBy',{d:val('rsvpBy')});
+    if(rb)rb.textContent=T('replyBy',{d:val('rsvpBy')});
     buildStory(val('story'));
     document.title=T('title',{a:val('bride'),b:val('groom')});
     lb.textContent=T('langBtn');lb.setAttribute('aria-label',T('langAria'));
