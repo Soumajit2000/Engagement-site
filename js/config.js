@@ -47,13 +47,13 @@ story: "On Durga Puja's final day, our story found its start, from friendship gr
     story: "দুর্গাপূজার শেষ দিনে হয়েছিল দেখা, বন্ধুত্বের পথে শুরু, ভালোবাসা এল একা। কোনো প্রস্তাব নয়, ছিল শুধু পাশে থাকার প্রতিশ্রুতি, আজ পরিবারের আশীর্বাদে শুরু হচ্ছে আমাদের নতুন যাত্রাটি। প্রতিদিন নতুন করে প্রেমে পড়ি আমরা দু'জনে, গতকালের চেয়েও বেশি ভালোবাসি আজ, আগামীকালও তেমনি হবে মনে।",
   },
 
-  /* Gallery: 4 polaroids. Tap a photo to turn it over and read the note on the back.
+  /* Gallery: 4 polaroids with a photo and a caption.
      Add your picture with src: 'assets/images/photo-1.jpg' (portrait 4:5, about 1200 x 1500 px, under 300 KB). */
   photos: [
-    { src: 'assets/images/photo-1.png', caption: 'The first hello',      note: 'Write the story behind this photo.' },
-    { src: 'assets/images/photo-2.png', caption: 'Coffee that ran long', note: 'Write the story behind this photo.' },
-    { src: 'assets/images/photo-3.png', caption: 'The question',         note: 'Write the story behind this photo.' },
-    { src: 'assets/images/photo-4.png', caption: 'And the yes',          note: 'Write the story behind this photo.' }
+    { src: 'assets/images/photo-1.png', caption: 'The first hello' },
+    { src: 'assets/images/photo-2.png', caption: 'Coffee that ran long' },
+    { src: 'assets/images/photo-3.png', caption: 'The question' },
+    { src: 'assets/images/photo-4.png', caption: 'And the yes' }
   ],
 
   /* Music: path to your own licensed mp3, e.g. 'assets/audio/song.mp3'.
@@ -66,7 +66,11 @@ story: "On Durga Puja's final day, our story found its start, from friendship gr
        url:     'https://YOUR-PROJECT.supabase.co/rest/v1/rsvps',
        headers: { apikey: 'YOUR-ANON-KEY', Authorization: 'Bearer YOUR-ANON-KEY', Prefer: 'return=minimal' } */
   rsvp: {
-    url: '',
-    headers: {}
+    url: 'https://gaayphgaebaqzouyslrr.supabase.co/rest/v1/rsvps',
+    headers: {
+      apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdhYXlwaGdhZWJhcXpvdXlzbHJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwOTk4MjgsImV4cCI6MjExMjY3NTgyOH0.RghF8TN-0fuf4EAOfqxd1BScnxe08brxnWxPn-zl2mU',
+      Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdhYXlwaGdhZWJhcXpvdXlzbHJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwOTk4MjgsImV4cCI6MjExMjY3NTgyOH0.RghF8TN-0fuf4EAOfqxd1BScnxe08brxnWxPn-zl2mU',
+      Prefer: 'return=minimal'
+    }
   }
 };
